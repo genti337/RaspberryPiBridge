@@ -1,0 +1,15 @@
+[Unit]
+Description=Sonos AirPlay audio relay
+After=network.target
+
+[Service]
+WorkingDirectory=%h/apps/sonos-bridge
+ExecStart=%h/apps/sonos-bridge/.venv/bin/python -u %h/apps/sonos-bridge/native.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=default.target
